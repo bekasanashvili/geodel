@@ -21,7 +21,8 @@
     "theme_system": "Same as device",
     "themeNext": "Switch to {next}",
     "partnerHome": "My company",
-    "partners": "Delivery companies"
+    "partners": "Delivery companies",
+    "faq": "FAQ"
   },
   "status": {
     "created": "Waiting for pickup",
@@ -382,5 +383,47 @@
     "manager": "Manager",
     "employee": "Employee",
     "other": "Other"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "intro": "Answers about sending parcels, collecting cash and courier companies.",
+    "items": [
+      {
+        "q": "How do I send a parcel?",
+        "a": "Register as a sender and enter the recipient's details in the New parcel form, or upload an Excel file. A courier picks the parcel up from your address."
+      },
+      {
+        "q": "How do I track a parcel?",
+        "a": "Enter the 10-digit tracking number on the home page. You'll see every step: pickup, warehouse, on the way and delivered."
+      },
+      {
+        "q": "How much does delivery cost?",
+        "a": "Prices differ for Tbilisi and the regions. Senders with a contract can have their own tariff. The exact fee is shown when you create a parcel."
+      },
+      {
+        "q": "Who pays the delivery fee?",
+        "a": "You choose when creating the parcel: either you pay and the fee is taken from the collected amount, or the recipient pays and the fee is added to what the courier collects."
+      },
+      {
+        "q": "How do I get the collected money?",
+        "a": "The courier collects the amount from the recipient. Your balance shows what you're owed, and we send it to you by bank transfer."
+      },
+      {
+        "q": "What if a parcel can't be delivered?",
+        "a": "The courier records the reason and the parcel goes back to the warehouse. We then try again or return it to the sender."
+      },
+      {
+        "q": "Can I cancel a parcel?",
+        "a": "Yes, until a courier picks it up. The cancel button is in your parcel list."
+      },
+      {
+        "q": "How many parcels can I upload with Excel?",
+        "a": "Up to 500 parcels per file, file size up to 2 MB. Download the template on the import page."
+      },
+      {
+        "q": "What is a courier company?",
+        "a": "A company with its own couriers. It registers with its company ID code and starts working after we approve it. Senders can choose which company serves them in their profile."
+      }
+    ]
   }
 }

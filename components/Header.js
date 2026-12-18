@@ -21,7 +21,9 @@ const mobileLink =
 
 export default async function Header() {
   const [user, t, locale] = await Promise.all([currentUser(), getTranslations("nav"), getLocale()]);
-  const links = (NAV[user?.role] ?? []).map(([href, key]) => ({ href, label: t(key) }));
+  // FAQ is for visitors and senders; staff menus are full enough.
+  const faq = !user || user.role === "individual" ? [["/faq", "faq"]] : [];
+  const links = [...(NAV[user?.role] ?? []), ...faq].map(([href, key]) => ({ href, label: t(key) }));
   const theme = (await cookies()).get("theme")?.value ?? "system";
   const themeSwitch = (
     <ThemeSwitch

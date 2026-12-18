@@ -65,7 +65,12 @@ function Ledger({ ledger, t }) {
             <p className={`num text-3xl font-extrabold ${negative ? "text-red-700" : "text-ink"}`}>{gel(ledger.owed)}</p>
           </div>
         </div>
-        {negative && <p className="muted max-w-sm">{t("owedNegative")}</p>}
+        <div className="max-w-sm space-y-1 text-right">
+          {negative && <p className="muted">{t("owedNegative")}</p>}
+          <Link href="/faq" className="link text-sm">
+            {t("howCounted")}
+          </Link>
+        </div>
       </div>
       <dl className="grid grid-cols-1 gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-4">
         {item("collected", t("collected"), gel(ledger.collected), "#059669", "text-emerald-800")}
@@ -99,6 +104,23 @@ export default async function Dashboard({ searchParams }) {
       </form>
     );
 
+  // Four busiest statuses (plus the selected one) as chips; the rest fold under "More".
+  const present = STATUSES.filter((s) => count[s]).sort((a, b) => count[b] - count[a]);
+  const main = present.filter((s, i) => i < 4 || s === status);
+  const more = present.filter((s) => !main.includes(s));
+  const chip = (s) => (
+    <Link
+      key={s}
+      href={`/dashboard?status=${s}`}
+      className={`chip border-transparent ${status === s ? "text-white" : STATUS_TONE[s]}`}
+      style={status === s ? { background: STATUS_HEX[s], borderColor: STATUS_HEX[s] } : undefined}
+      aria-current={status === s ? "true" : undefined}
+    >
+      <StatusIcon status={s} className="h-3.5 w-3.5" />
+      {ts(s)} <span className="num font-bold">{count[s]}</span>
+    </Link>
+  );
+
   return (
     <div className="space-y-6">
       {created && (
@@ -119,18 +141,18 @@ export default async function Dashboard({ searchParams }) {
         <Link href="/dashboard" className="chip" aria-current={!status ? "true" : undefined}>
           {t("all")} <span className="num">{counts.reduce((a, c) => a + c.n, 0)}</span>
         </Link>
-        {STATUSES.filter((s) => count[s]).map((s) => (
-          <Link
-            key={s}
-            href={`/dashboard?status=${s}`}
-            className={`chip border-transparent ${status === s ? "text-white" : STATUS_TONE[s]}`}
-            style={status === s ? { background: STATUS_HEX[s], borderColor: STATUS_HEX[s] } : undefined}
-            aria-current={status === s ? "true" : undefined}
-          >
-            <StatusIcon status={s} className="h-3.5 w-3.5" />
-            {ts(s)} <span className="num font-bold">{count[s]}</span>
-          </Link>
-        ))}
+        {main.map(chip)}
+        {more.length > 0 && (
+          <details className="relative">
+            <summary className="chip cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              {t("moreStatuses")} <span className="num">{more.length}</span>
+              <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <path d="m5 8 5 5 5-5" />
+              </svg>
+            </summary>
+            <div className="absolute left-0 z-10 mt-2 flex w-64 flex-col items-start gap-2 rounded-xl border border-slate-200 bg-surface p-3 shadow-lg">{more.map(chip)}</div>
+          </details>
+        )}
       </nav>
 
       {parcels.length === 0 ? (

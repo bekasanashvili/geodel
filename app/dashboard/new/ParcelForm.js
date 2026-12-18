@@ -96,6 +96,12 @@ export default function ParcelForm({ zones, tariff, profile }) {
             <dd className={`font-semibold ${preview?.payoutAmount < 0 ? "text-red-700" : ""}`}>{preview ? gel(preview.payoutAmount) : "—"}</dd>
           </div>
         </dl>
+        <p className="text-sm text-slate-600">
+          {!preview && <>{t("feeHint")} </>}
+          <a href="/faq" className="link" target="_blank" rel="noreferrer">
+            {t("howCounted")}
+          </a>
+        </p>
       </section>
 
       <button className="btn w-full" disabled={pending}>

@@ -31,7 +31,7 @@ export default function RegisterForm({ zones, partners }) {
           </label>
         ))}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 sm:items-end">
         {role === "partner" && (
           <>
             <Field name="companyName" label={t("companyName")} errors={e} defaultValue={v.companyName} required />
@@ -68,15 +68,15 @@ export default function RegisterForm({ zones, partners }) {
         <Field name="password" label={t("password")} errors={e} type="password" minLength={8} autoComplete="new-password" required />
         {role === "individual" && (
           <>
-            <Field name="shopName" label={t("shopName")} errors={e} defaultValue={v.shopName} />
-            <Field name="platform" label={t("platform")} errors={e}>
+            <Field name="shopName" label={<>{t("shopName")} <span className="font-normal text-slate-500">({t("optional")})</span></>} errors={e} defaultValue={v.shopName} />
+            <Field name="platform" label={<>{t("platform")} <span className="font-normal text-slate-500">({t("optional")})</span></>} errors={e}>
               <PlatformSelect defaultValue={v.platform} />
             </Field>
             <Field name="zone" label={t("zone")} errors={e}>
               <ZoneSelect zones={zones} name="zone" defaultValue={v.zone} placeholder={t("choose")} required />
             </Field>
             <Field name="address" label={t("address")} errors={e} defaultValue={v.address} required />
-            <Field name="deliveryPartner" label={t("deliveryPartner")} errors={e}>
+            <Field name="deliveryPartner" label={<>{t("deliveryPartner")} <span className="font-normal text-slate-500">({t("optional")})</span></>} errors={e}>
               <PartnerSelect partners={partners} defaultValue={v.deliveryPartner} />
             </Field>
           </>

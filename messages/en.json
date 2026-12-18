@@ -21,7 +21,7 @@
     "theme_system": "Same as device",
     "themeNext": "Switch to {next}",
     "partnerHome": "My company",
-    "partners": "Delivery companies",
+    "partners": "Companies",
     "faq": "FAQ"
   },
   "status": {
@@ -88,7 +88,10 @@
     "step_deliver_text": "The recipient tracks it by code; the courier collects the amount you set.",
     "step_payout": "We transfer your money",
     "step_payout_text": "Your balance shows what was collected, the fees and what is owed to you.",
-    "ctaTitle": "Send a parcel"
+    "ctaTitle": "Send a parcel",
+    "factPickup": "Pickup from your door",
+    "factCoverage": "Tbilisi and the regions",
+    "factBalance": "Collected cash shown on your balance"
   },
   "track": {
     "code": "Tracking number",
@@ -151,7 +154,8 @@
     "positionOther": "Write your position",
     "personalId": "Personal no. / company ID",
     "deliveryPartner": "Delivery company",
-    "geodelCouriers": "Geodel couriers"
+    "geodelCouriers": "Geodel couriers",
+    "optional": "optional"
   },
   "sender": {
     "pending": "Your account is waiting for approval. We'll contact you soon.",
@@ -177,7 +181,9 @@
     "fees": "Delivery fees",
     "paidOut": "Already paid out",
     "inTransit": "Still on the way",
-    "owedNegative": "You owe this amount: delivery fees for prepaid parcels you chose to pay."
+    "owedNegative": "You owe this amount: delivery fees for prepaid parcels you chose to pay.",
+    "howCounted": "How is this counted?",
+    "moreStatuses": "More"
   },
   "parcel": {
     "title": "New parcel",
@@ -203,7 +209,9 @@
     "fee": "Delivery fee",
     "collect": "Courier collects",
     "payout": "Transferred to you",
-    "submit": "Create parcel"
+    "submit": "Create parcel",
+    "feeHint": "Pick the recipient's city and enter the amount to see the fee.",
+    "howCounted": "How is this counted?"
   },
   "import": {
     "title": "Import parcels",

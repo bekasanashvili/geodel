@@ -67,7 +67,7 @@ export default function DeliverButton({ id, amount, recipient }) {
 
   return (
     <div className="space-y-1">
-      <button className="btn-ok min-h-12 px-6" onClick={() => setStep("confirm")}>
+      <button className="btn-ok min-h-12 w-full px-6 sm:w-auto" onClick={() => setStep("confirm")}>
         {t("delivered")}
       </button>
       {error && <p className="err">{t("actionFailed")}</p>}

@@ -23,6 +23,10 @@ export default async function Header() {
   const [user, t, locale] = await Promise.all([currentUser(), getTranslations("nav"), getLocale()]);
   // FAQ is for visitors and senders; staff menus are full enough.
   const faq = !user || user.role === "individual" ? [["/faq", "faq"]] : [];
+  // Admin has 7 links: keep the full bar only where it fits (xl), others from lg.
+  const wide = user?.role === "admin"
+    ? { show: "hidden xl:flex", block: "hidden xl:block", menu: "xl:hidden" }
+    : { show: "hidden lg:flex", block: "hidden lg:block", menu: "lg:hidden" };
   const links = (NAV[user?.role] ?? []).map(([href, key]) => ({ href, label: t(key) }));
   const faqLinks = faq.map(([href, key]) => ({ href, label: t(key) }));
   const theme = (await cookies()).get("theme")?.value ?? "system";
@@ -66,13 +70,14 @@ export default async function Header() {
         <Link href="/" className="text-xl font-extrabold tracking-tight text-white">
           Geodel<span className="text-gold-400">.</span>
         </Link>
-        <NavLinks links={links} className="hidden flex-1 gap-1 md:flex" linkClassName={desktopLink} />
+        <NavLinks links={links} className={`${wide.show} flex-1 gap-1`} linkClassName={desktopLink} />
         <div className="ml-auto flex items-center gap-3">
-          <div className="hidden md:block">{account}</div>
-          <NavLinks links={faqLinks} className="hidden md:flex" linkClassName={desktopLink} />
+          <div className={wide.block}>{account}</div>
+          <span className={`${wide.block} h-6 w-px bg-navy-700`} aria-hidden />
+          <NavLinks links={faqLinks} className={wide.show} linkClassName={desktopLink} />
           {themeSwitch}
           {localeSwitch}
-          <MobileMenu label={t("menu")}>
+          <MobileMenu label={t("menu")} className={wide.menu}>
             <NavLinks links={[...links, ...faqLinks]} linkClassName={mobileLink} />
             <div className="border-t border-navy-800 px-1 pt-3 pb-1">{account}</div>
           </MobileMenu>

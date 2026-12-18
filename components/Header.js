@@ -68,10 +68,10 @@ export default async function Header() {
         </Link>
         <NavLinks links={links} className="hidden flex-1 gap-1 md:flex" linkClassName={desktopLink} />
         <div className="ml-auto flex items-center gap-3">
+          <div className="hidden md:block">{account}</div>
           <NavLinks links={faqLinks} className="hidden md:flex" linkClassName={desktopLink} />
           {themeSwitch}
           {localeSwitch}
-          <div className="hidden md:block">{account}</div>
           <MobileMenu label={t("menu")}>
             <NavLinks links={[...links, ...faqLinks]} linkClassName={mobileLink} />
             <div className="border-t border-navy-800 px-1 pt-3 pb-1">{account}</div>

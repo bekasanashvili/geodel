@@ -13,7 +13,6 @@ export default async function Home() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-12 pb-16 md:grid-cols-[1.1fr_1fr] md:items-center md:pt-16 md:pb-20">
           <div className="space-y-6">
             <h1 className="caps text-3xl leading-tight font-extrabold tracking-tight sm:text-5xl">{t("title")}</h1>
-            <p className="max-w-xl text-lg text-slate-600 dark:text-navy-100">{t("subtitle")}</p>
             <div className="max-w-md space-y-2">
               <TrackForm dark />
               <p className="text-sm text-slate-600 dark:text-navy-100">

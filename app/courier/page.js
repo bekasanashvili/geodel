@@ -18,6 +18,19 @@ function groupPickups(parcels) {
   return [...groups.values()];
 }
 
+// One labelled line of a parcel card; skipped when empty.
+function Info({ label, children }) {
+  if (!children) return null;
+  return (
+    <div className="grid grid-cols-[6.5rem_1fr] gap-2 py-1.5">
+      <dt className="text-xs leading-6 text-slate-500">{label}</dt>
+      <dd className="min-w-0">{children}</dd>
+    </div>
+  );
+}
+
+const mapUrl = (zone, address) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address}, ${zone}, Georgia`)}`;
+
 function Section({ id, title, count, empty, children }) {
   return (
     <section id={id} className="scroll-mt-20 space-y-3">
@@ -48,22 +61,29 @@ export default async function CourierPage() {
   const myPickupGroups = groupPickups(myPickups);
 
   const PickupCard = ({ g, action, label }) => (
-    <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
-      <div className="text-sm">
-        <div className="font-semibold">
-          {g.first.shopName || g.first.senderName} · {t("parcels", { n: g.count })}
-        </div>
-        <div>
-          {zoneName(g.first.pickupZone, locale)}, {g.first.pickupAddress}
-        </div>
-        <a href={`tel:+995${g.first.senderPhone}`} className="link">
-          {g.first.senderName} · {g.first.senderPhone}
-        </a>
+    <article className="card space-y-3 p-4 text-sm">
+      <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+        <span className="text-base font-semibold text-ink">{g.first.shopName || g.first.senderName}</span>
+        <span className="num rounded-lg bg-sky-100 px-3 py-1 text-sm font-semibold whitespace-nowrap text-sky-800">{t("parcels", { n: g.count })}</span>
       </div>
+      <dl className="divide-y divide-slate-100">
+        <Info label={t("address")}>
+          {zoneName(g.first.pickupZone, locale)}, {g.first.pickupAddress}
+          <a href={mapUrl(zoneName(g.first.pickupZone, locale), g.first.pickupAddress)} target="_blank" rel="noreferrer" className="link ml-2 whitespace-nowrap text-xs">
+            {t("map")} ↗
+          </a>
+        </Info>
+        <Info label={t("contact")}>
+          {g.first.senderName}
+          <a href={`tel:+995${g.first.senderPhone}`} className="link num ml-2 whitespace-nowrap">
+            {g.first.senderPhone}
+          </a>
+        </Info>
+      </dl>
       <form action={action.bind(null, g.sender, g.first.pickupAddress)}>
-        <SubmitButton className="btn min-h-12 px-6">{label}</SubmitButton>
+        <SubmitButton className="btn min-h-12 w-full px-6 sm:w-auto">{label}</SubmitButton>
       </form>
-    </div>
+    </article>
   );
 
   const tabs = [
@@ -86,24 +106,39 @@ export default async function CourierPage() {
       <Section id="deliveries" title={t("myDeliveries")} count={myDeliveries.length} empty={t("emptyDeliveries")}>
         {myDeliveries.map((p) => (
           <article key={String(p._id)} className="card space-y-4 p-4 text-sm">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="font-mono text-slate-600">{p.trackingCode}</span>
-              <span className="num text-right">
-                <span className="block text-xs text-slate-600">{t("toCollect")}</span>
-                <b className="text-2xl font-extrabold text-ink">{gel(p.collectAmount)}</b>
-              </span>
-            </div>
-            <div className="space-y-0.5">
-              <div className="text-base font-semibold">{p.recipientName}</div>
-              <a href={`tel:+995${p.recipientPhone}`} className="link text-base">
-                {p.recipientPhone}
-              </a>
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
-                {zoneName(p.recipientZone, locale)}, {p.recipientAddress}
+                <span className="block text-xs text-slate-500">{t("code")}</span>
+                <span className="font-mono text-base font-semibold text-ink">{p.trackingCode}</span>
               </div>
-              {p.description && <div className="muted">{p.description}</div>}
-              <div className="muted">{p.shopName || p.senderName}</div>
+              <div className="num rounded-lg bg-emerald-100 px-3 py-1.5 text-right text-emerald-800">
+                <span className="block text-xs">{t("toCollect")}</span>
+                <b className="text-xl font-extrabold">{gel(p.collectAmount)}</b>
+              </div>
             </div>
+            <dl className="divide-y divide-slate-100">
+              <Info label={t("recipient")}>
+                <span className="font-semibold text-ink">{p.recipientName}</span>
+                <a href={`tel:+995${p.recipientPhone}`} className="link num ml-2 whitespace-nowrap">
+                  {p.recipientPhone}
+                </a>
+              </Info>
+              <Info label={t("address")}>
+                {zoneName(p.recipientZone, locale)}, {p.recipientAddress}
+                <a href={mapUrl(zoneName(p.recipientZone, locale), p.recipientAddress)} target="_blank" rel="noreferrer" className="link ml-2 whitespace-nowrap text-xs">
+                  {t("map")} ↗
+                </a>
+              </Info>
+              <Info label={t("contents")}>{p.description}</Info>
+              <Info label={t("sender")}>
+                {p.shopName || p.senderName}
+                {p.senderPhone && (
+                  <a href={`tel:+995${p.senderPhone}`} className="link num ml-2 whitespace-nowrap">
+                    {p.senderPhone}
+                  </a>
+                )}
+              </Info>
+            </dl>
             <DeliverButton id={String(p._id)} amount={gel(p.collectAmount)} recipient={p.recipientName} />
             <details className="rounded-lg border border-slate-200">
               <summary className="cursor-pointer px-3 py-2.5 text-sm font-medium text-red-700">{t("cannotDeliver")}</summary>
@@ -151,11 +186,17 @@ export default async function CourierPage() {
         <Section title={t("deliveryPool")} count={deliveryPool.length} empty={t("emptyPool")}>
           {deliveryPool.map((p) => (
             <div key={String(p._id)} className="card flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
-              <div>
-                <span className="font-mono">{p.trackingCode}</span> · <span className="num font-semibold">{gel(p.collectAmount)}</span>
+              <div className="min-w-0 space-y-0.5">
+                <div>
+                  <span className="font-mono font-semibold text-ink">{p.trackingCode}</span>
+                  <span className="num ml-2 rounded bg-emerald-100 px-1.5 py-0.5 text-xs font-semibold text-emerald-800">
+                    {t("toCollect")}: {gel(p.collectAmount)}
+                  </span>
+                </div>
                 <div>
                   {zoneName(p.recipientZone, locale)}, {p.recipientAddress}
                 </div>
+                {p.description && <div className="muted">{p.description}</div>}
               </div>
               <form action={claimDelivery.bind(null, String(p._id))}>
                 <SubmitButton className="btn min-h-12 px-6">{t("claim")}</SubmitButton>

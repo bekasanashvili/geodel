@@ -252,7 +252,14 @@
     "deliveredIn": "Marking delivered in {n} s",
     "undo": "Undo",
     "saving": "Saving…",
-    "actionFailed": "Could not save. Check your connection and try again."
+    "actionFailed": "Could not save. Check your connection and try again.",
+    "code": "Tracking number",
+    "recipient": "Recipient",
+    "address": "Address",
+    "contents": "Contents",
+    "sender": "Sender",
+    "map": "Map",
+    "contact": "Contact"
   },
   "admin": {
     "overview": "Overview",

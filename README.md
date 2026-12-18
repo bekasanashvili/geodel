@@ -14,7 +14,7 @@ npm run seed                 # zones, default tariff, first admin
 npm run dev
 ```
 
-`npm run mock` fills the local DB with mock senders, couriers, parcels in every status and payouts (`npm run mock -- --reset` removes them). Mock logins: phones `555000001`–`555000017`, password `MOCK_PASSWORD` in `.env.local`. To load the same data into a hosted demo database: `MONGODB_URI=<atlas uri> MOCK_PASSWORD=<pw> node scripts/mock.mjs --allow-remote`.
+`npm run mock` fills the local DB with mock senders, couriers, parcels in every status and payouts (`npm run mock -- --reset` removes them). Mock logins: phones `555000001`–`555000017`, password `MOCK_PASSWORD` in `.env.local`. Demo login on a deployed site needs `DEMO_LOGIN=1` and `DEMO_LOGIN_PUBLIC=1` (anyone with the link can enter mock accounts and admin). To load the same data into a hosted demo database: `MONGODB_URI=<atlas uri> MOCK_PASSWORD=<pw> node scripts/mock.mjs --allow-remote`.
 
 `npm test` runs the money / phone / tracking-code unit tests.
 

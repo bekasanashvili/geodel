@@ -9,7 +9,9 @@ import { amounts, feeFor, trackingCode } from "../lib/util.js";
 
 const PHONE_PREFIX = "5550000";
 
-if (/mongodb\+srv|mongodb\.net/.test(process.env.MONGODB_URI ?? "")) throw new Error("Refusing to write mock data to a hosted database");
+// Hosted DB only with an explicit flag, so a real production database isn't filled by accident.
+if (/mongodb\+srv|mongodb\.net/.test(process.env.MONGODB_URI ?? "") && !process.argv.includes("--allow-remote"))
+  throw new Error("Refusing to write mock data to a hosted database (pass --allow-remote to a demo database)");
 await mongoose.connect(process.env.MONGODB_URI);
 
 const mockUsers = await User.find({ phone: { $regex: `^${PHONE_PREFIX}` } }, { _id: 1 }).lean();

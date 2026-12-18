@@ -1,4 +1,5 @@
 import { Noto_Sans_Georgian } from "next/font/google";
+import DemoBanner from "@/components/DemoBanner";
 import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
@@ -47,6 +48,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <NextIntlClientProvider>
+          {process.env.DATA_SOURCE === "json" && <DemoBanner />}
           <Header />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
         </NextIntlClientProvider>

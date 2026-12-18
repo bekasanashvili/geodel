@@ -351,7 +351,8 @@
     "trackingTitle": "Demo tracking codes",
     "trackingIntro": "Pick a parcel to open its public tracking page. Grouped by current status. Local development only.",
     "trackingLink": "Tracking codes",
-    "role_partner": "Delivery companies"
+    "role_partner": "Delivery companies",
+    "readOnly": "Demo version: changes are not saved"
   },
   "partner": {
     "pending": "Your delivery company is waiting for approval. We'll check your ID code and contact you soon.",

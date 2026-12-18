@@ -11,11 +11,13 @@
     "db": "node scripts/dev-db.mjs",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
     "test": "node --test lib/",
-    "mock": "node --env-file=.env.local scripts/mock.mjs"
+    "mock": "node --env-file=.env.local scripts/mock.mjs",
+    "export-demo": "node --env-file=.env.local scripts/export-json.mjs"
   },
   "dependencies": {
     "@fontsource/firago": "^5.3.1",
     "bcryptjs": "^3.0.3",
+    "mingo": "^7.2.8",
     "mongoose": "^9.13.6",
     "next": "16.5.3",
     "next-auth": "^5.0.0-beta.32",

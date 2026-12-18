@@ -38,3 +38,7 @@ npm run dev
 - `lib/parcels.js`: parcel validation + fee calculation, shared by the form and the import
 - `app/actions/*`: server actions per role; each checks the role first
 - `app/{dashboard,courier,admin}`: role pages; `app/track/[code]`: public tracking
+
+## Read-only demo without a database
+
+Set `DATA_SOURCE=json` (no `MONGODB_URI` needed): all reads come from `data/demo.json`, saves are accepted but dropped, and a banner says so. Refresh the file from the local mock data with `npm run mock && npm run export-demo`. Every exported account uses `MOCK_PASSWORD`.

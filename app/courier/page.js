@@ -6,6 +6,7 @@ import { balances } from "@/lib/data";
 import { FAIL_REASONS, gel, zoneName, poolFilter } from "@/lib/util";
 import { claimDelivery, claimPickup, confirmPickup, dropAtHub, markFailed } from "@/app/actions/courier";
 import SubmitButton from "@/components/SubmitButton";
+import StatCard from "@/components/StatCard";
 import DeliverButton from "./DeliverButton";
 
 function groupPickups(parcels) {
@@ -22,7 +23,7 @@ function groupPickups(parcels) {
 function Info({ label, children }) {
   if (!children) return null;
   return (
-    <div className="grid grid-cols-[6.5rem_1fr] gap-2 py-1.5">
+    <div className="grid grid-cols-[5.5rem_1fr] gap-2 py-1">
       <dt className="text-xs leading-6 text-slate-500">{label}</dt>
       <dd className="min-w-0">{children}</dd>
     </div>
@@ -37,7 +38,7 @@ function Section({ id, title, count, empty, children }) {
       <h2 className="h2 mb-0 flex items-baseline gap-2">
         {title} <span className="num text-sm font-semibold text-slate-500">{count}</span>
       </h2>
-      {count === 0 ? <p className="muted rounded-lg border border-dashed border-slate-300 p-4">{empty}</p> : children}
+      {count === 0 ? <p className="muted rounded-lg border border-dashed border-slate-300 p-4">{empty}</p> : <div className="grid gap-3 md:grid-cols-2">{children}</div>}
     </section>
   );
 }
@@ -61,8 +62,8 @@ export default async function CourierPage() {
   const myPickupGroups = groupPickups(myPickups);
 
   const PickupCard = ({ g, action, label }) => (
-    <article className="card space-y-3 p-4 text-sm">
-      <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+    <article className="card space-y-2.5 p-3.5 text-sm">
+      <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-2.5">
         <span className="text-base font-semibold text-ink">{g.first.shopName || g.first.senderName}</span>
         <span className="num rounded-lg bg-sky-100 px-3 py-1 text-sm font-semibold whitespace-nowrap text-sky-800">{t("parcels", { n: g.count })}</span>
       </div>
@@ -93,27 +94,26 @@ export default async function CourierPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-2xl space-y-8 pb-24 md:pb-0">
+    <div className="mx-auto max-w-5xl space-y-8 pb-24 md:pb-0">
       <div className="flex items-center justify-between gap-4">
         <h1 className="h1 mb-0">{t("title")}</h1>
-        <div className="card hidden py-2 text-right md:block">
-          <div className="muted">{t("cash")}</div>
-          <div className="num text-lg font-bold">{gel(cash)}</div>
-        </div>
+        <dl className="hidden md:block">
+          <StatCard label={t("cash")} value={gel(cash)} icon="wallet" hex="#9333ea" className="py-3" />
+        </dl>
       </div>
       {me.zones.length === 0 && <p className="card border-amber-300 bg-amber-50">{t("noZones")}</p>}
 
       <Section id="deliveries" title={t("myDeliveries")} count={myDeliveries.length} empty={t("emptyDeliveries")}>
         {myDeliveries.map((p) => (
-          <article key={String(p._id)} className="card space-y-4 p-4 text-sm">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+          <article key={String(p._id)} className="card space-y-2.5 p-3.5 text-sm">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-2.5">
               <div>
                 <span className="block text-xs text-slate-500">{t("code")}</span>
                 <span className="font-mono text-base font-semibold text-ink">{p.trackingCode}</span>
               </div>
-              <div className="num rounded-lg bg-emerald-100 px-3 py-1.5 text-right text-emerald-800">
+              <div className="num rounded-lg bg-emerald-100 px-2.5 py-1 text-right text-emerald-800">
                 <span className="block text-xs">{t("toCollect")}</span>
-                <b className="text-xl font-extrabold">{gel(p.collectAmount)}</b>
+                <b className="text-lg font-extrabold">{gel(p.collectAmount)}</b>
               </div>
             </div>
             <dl className="divide-y divide-slate-100">

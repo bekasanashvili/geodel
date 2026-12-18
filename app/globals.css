@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Geodel: navy + gold brand surfaces (header, landing), light working surfaces elsewhere for outdoor legibility. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-firago), var(--font-noto), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Not inline: utilities read these through var(), so html.dark can swap them. */
+@theme {
+  --color-surface: #ffffff;
+  --color-ink: #061423;
+  --color-accent: #1a3d61;
+  --color-primary: #0a1e33;
+  --color-primary-hover: #1a3d61;
+  --color-on-primary: #ffffff;
+  --color-focus: #2b5683;
+  --color-navy-950: #061423;
+  --color-navy-900: #0a1e33;
+  --color-navy-800: #102b47;
+  --color-navy-700: #1a3d61;
+  --color-navy-600: #2b5683;
+  --color-navy-300: #9db3cb;
+  --color-navy-100: #e3ebf4;
+  --color-navy-50: #f1f5fa;
+  --color-gold-500: #e8a331;
+  --color-gold-400: #f2b84b;
+  --color-gold-300: #f7cf7e;
+  --color-gold-100: #fcefd4;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Dark theme: swap neutrals and status tints; brand navy surfaces (header, hero) stay as they are. */
+html.dark {
+  color-scheme: dark;
+  --color-surface: #0e1a29;
+  --color-ink: #eef3f8;
+  --color-accent: #f7cf7e;
+  --color-primary: #f2b84b;
+  --color-primary-hover: #f7cf7e;
+  --color-on-primary: #061423;
+  --color-focus: #f2b84b;
+  --color-navy-50: #13283f;
+  --color-slate-50: #07111c;
+  --color-slate-100: #132233;
+  --color-slate-200: #1d2f44;
+  --color-slate-300: #2c425b;
+  --color-slate-400: #566c84;
+  --color-slate-500: #8a9db2;
+  --color-slate-600: #a8b7c7;
+  --color-slate-700: #c2cfdc;
+  --color-slate-800: #d8e1ea;
+  --color-slate-900: #eef3f8;
+  --color-emerald-50: #0b2a22;
+  --color-emerald-100: #0f3a2d;
+  --color-emerald-200: #14533f;
+  --color-emerald-300: #1d6b52;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #86efac;
+  --color-emerald-900: #a7f3d0;
+  --color-emerald-950: #d1fae5;
+  --color-amber-50: #2e2208;
+  --color-amber-100: #3d2c0a;
+  --color-amber-200: #5a400f;
+  --color-amber-300: #7a5714;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
+  --color-amber-950: #fef3c7;
+  --color-red-50: #2e1114;
+  --color-red-100: #3f1519;
+  --color-red-200: #5c1d22;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-blue-700: #93c5fd;
+  --color-sky-100: #0c2a3d;
+  --color-sky-800: #bae6fd;
+  --color-violet-100: #241a3f;
+  --color-violet-800: #ddd6fe;
+  --color-orange-100: #3a1f0c;
+  --color-orange-800: #fed7aa;
+  --color-purple-100: #2e1745;
+  --color-purple-800: #e9d5ff;
+  --color-yellow-100: #3a300a;
+  --color-yellow-800: #fde68a;
+}
+
+html {
+  scrollbar-color: var(--color-navy-700) transparent;
+}
+body {
+  @apply bg-slate-50 text-slate-900;
+  overflow-x: clip;
+}
+::selection {
+  @apply bg-gold-300 text-navy-950;
+}
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-focus;
+}
+p {
+  text-wrap: pretty;
+}
+h1,
+h2 {
+  text-wrap: balance;
+}
+@layer base {
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-slate-500;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Georgian headings in Mtavruli (capitals); English stays in sentence case. */
+@utility caps {
+  &:lang(ka) {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  /* Full-width section inside the centered <main>. */
+  .bleed {
+    margin-inline: calc(50% - 50vw);
+  }
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60;
+  }
+  .btn-gold {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-gold-400 px-5 py-2 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-300 disabled:opacity-60;
+  }
+  /* Fixed colours: these must stay saturated in both themes. */
+  .btn-ok {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#047857] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#065f46] disabled:opacity-60;
+  }
+  .btn-bad {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#b91c1c] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#991b1b] disabled:opacity-60;
+  }
+  .btn-sm {
+    @apply inline-flex min-h-8 items-center justify-center rounded-md border border-slate-300 bg-surface px-2.5 py-1 text-xs font-medium text-slate-800 transition-colors hover:bg-slate-100 disabled:cursor-wait disabled:opacity-60;
+  }
+  .btn-danger {
+    @apply inline-flex min-h-8 items-center justify-center rounded-md border border-red-200 bg-surface px-2.5 py-1 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-wait disabled:opacity-60;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-slate-300 bg-surface px-3 py-1 text-xs font-medium text-slate-700 hover:border-accent;
+  }
+  .chip[aria-current="true"] {
+    @apply border-primary bg-primary text-on-primary;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm focus:border-focus focus:ring-2 focus:ring-focus/25 focus:outline-none;
+  }
+  .input-sm {
+    @apply rounded-md border border-slate-300 bg-surface px-2 py-1 text-xs;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-surface p-5;
+  }
+  .h1 {
+    @apply caps mb-4 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl;
+  }
+  .h2 {
+    @apply caps mb-3 text-base font-bold text-ink;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .tbl {
+    @apply w-full text-left text-sm;
+  }
+  .tbl th {
+    @apply caps border-b border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600;
+  }
+  .tbl td {
+    @apply border-b border-slate-100 px-3 py-2 align-top;
+    font-variant-numeric: tabular-nums;
+  }
+  .err {
+    @apply text-sm text-red-700;
+  }
+  .muted {
+    @apply text-sm text-slate-600;
+  }
+  .link {
+    @apply font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent;
+  }
 }

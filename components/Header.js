@@ -23,7 +23,8 @@ export default async function Header() {
   const [user, t, locale] = await Promise.all([currentUser(), getTranslations("nav"), getLocale()]);
   // FAQ is for visitors and senders; staff menus are full enough.
   const faq = !user || user.role === "individual" ? [["/faq", "faq"]] : [];
-  const links = [...(NAV[user?.role] ?? []), ...faq].map(([href, key]) => ({ href, label: t(key) }));
+  const links = (NAV[user?.role] ?? []).map(([href, key]) => ({ href, label: t(key) }));
+  const faqLinks = faq.map(([href, key]) => ({ href, label: t(key) }));
   const theme = (await cookies()).get("theme")?.value ?? "system";
   const themeSwitch = (
     <ThemeSwitch
@@ -67,11 +68,12 @@ export default async function Header() {
         </Link>
         <NavLinks links={links} className="hidden flex-1 gap-1 md:flex" linkClassName={desktopLink} />
         <div className="ml-auto flex items-center gap-3">
+          <NavLinks links={faqLinks} className="hidden md:flex" linkClassName={desktopLink} />
           {themeSwitch}
           {localeSwitch}
           <div className="hidden md:block">{account}</div>
           <MobileMenu label={t("menu")}>
-            <NavLinks links={links} linkClassName={mobileLink} />
+            <NavLinks links={[...links, ...faqLinks]} linkClassName={mobileLink} />
             <div className="border-t border-navy-800 px-1 pt-3 pb-1">{account}</div>
           </MobileMenu>
         </div>

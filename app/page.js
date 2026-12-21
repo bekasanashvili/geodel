@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import TrackForm from "@/components/TrackForm";
-import { demoEnabled } from "@/lib/demo";
 
 export default async function Home() {
-  const [t, td] = await Promise.all([getTranslations("home"), getTranslations("demo")]);
+  const t = await getTranslations("home");
   const steps = ["create", "pickup", "deliver", "payout"];
   const facts = ["factPickup", "factCoverage", "factBalance"];
 
@@ -28,14 +27,6 @@ export default async function Home() {
               <TrackForm dark />
               <p className="text-sm text-slate-600 dark:text-navy-100">
                 {t("trackHint")}
-                {demoEnabled() && (
-                  <>
-                    {" "}
-                    <Link href="/demo/tracking" className="font-medium text-accent underline underline-offset-4 dark:text-gold-300">
-                      {td("trackingLink")}
-                    </Link>
-                  </>
-                )}
               </p>
             </div>
           </div>

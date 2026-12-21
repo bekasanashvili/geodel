@@ -24,10 +24,6 @@ export async function login(_prev, formData) {
   }
 }
 
-export async function demoLogin(userId) {
-  await signIn("demo", { userId, redirectTo: "/go" });
-}
-
 export async function logout() {
   await signOut({ redirectTo: "/" });
 }

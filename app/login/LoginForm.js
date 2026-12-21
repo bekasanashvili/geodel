@@ -5,9 +5,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { login } from "@/app/actions/auth";
 
-export default function LoginForm({ demo }) {
+export default function LoginForm() {
   const t = useTranslations("auth");
-  const td = useTranslations("demo");
   const [state, action, pending] = useActionState(login, undefined);
   return (
     <form action={action} className="card mx-auto max-w-sm space-y-4">
@@ -30,11 +29,6 @@ export default function LoginForm({ demo }) {
           {t("registerLink")}
         </Link>
       </p>
-      {demo && (
-        <Link href="/demo" className="btn-sm w-full border-dashed py-2">
-          {td("link")}
-        </Link>
-      )}
     </form>
   );
 }

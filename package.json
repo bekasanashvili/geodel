@@ -8,16 +8,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db": "node scripts/dev-db.mjs",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
-    "test": "node --test lib/",
-    "mock": "node --env-file=.env.local scripts/mock.mjs",
-    "export-demo": "node --env-file=.env.local scripts/export-json.mjs"
+    "test": "node --test lib/"
   },
   "dependencies": {
     "@fontsource/firago": "^5.3.1",
     "bcryptjs": "^3.0.3",
-    "mingo": "^7.2.8",
     "mongoose": "^9.13.6",
     "next": "16.5.3",
     "next-auth": "^5.0.0-beta.32",
@@ -31,7 +27,6 @@
     "@tailwindcss/turbopack": "4.3.3",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
-    "mongodb-memory-server": "^12.0.0",
     "tailwindcss": "4.3.3"
   }
 }

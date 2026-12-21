@@ -352,23 +352,6 @@
     "text": "The action was not saved. Check your connection and try again.",
     "retry": "Try again"
   },
-  "demo": {
-    "title": "Demo accounts",
-    "intro": "Pick an account to enter without a password. Only available in local development.",
-    "noMock": "No mock accounts yet. Run npm run mock to create them.",
-    "role_admin": "Admin",
-    "role_individual": "Individuals / shops",
-    "role_courier": "Couriers",
-    "zones": "{n, plural, one {# zone} other {# zones}}",
-    "enter": "Log in",
-    "blocked": "Blocked: cannot log in",
-    "link": "Demo accounts (no password)",
-    "trackingTitle": "Demo tracking codes",
-    "trackingIntro": "Pick a parcel to open its public tracking page. Grouped by current status. Local development only.",
-    "trackingLink": "Tracking codes",
-    "role_partner": "Delivery companies",
-    "readOnly": "Demo version: changes are not saved"
-  },
   "partner": {
     "pending": "Your delivery company is waiting for approval. We'll check your ID code and contact you soon.",
     "idCode": "ID code",

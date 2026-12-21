@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CourierScene from "@/components/CourierScene";
 import { getTranslations } from "next-intl/server";
 import TrackForm from "@/components/TrackForm";
 
@@ -29,32 +30,19 @@ export default async function Home() {
                 {t("trackHint")}
               </p>
             </div>
+            <div className="flex max-w-md flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-navy-700">
+              <h2 className="caps text-xl font-extrabold">{t("ctaTitle")}</h2>
+              <Link href="/register" className="btn-gold">
+                {t("cta")}
+              </Link>
+            </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-navy-50 p-6 dark:border-navy-700 dark:bg-navy-900 dark:shadow-2xl dark:shadow-black/30">
-            <h2 className="caps mb-5 text-sm font-semibold text-accent dark:text-gold-300">{t("howTitle")}</h2>
-            <ol className="space-y-5">
-              {steps.map((s, i) => (
-                <li key={s} className="grid grid-cols-[2.5rem_1fr] gap-3">
-                  <span className="num flex h-10 w-10 items-center justify-center rounded-full bg-gold-400 text-sm font-bold text-navy-950">{i + 1}</span>
-                  <div>
-                    <h3 className="font-semibold text-ink dark:text-white">{t(`step_${s}`)}</h3>
-                    <p className="text-sm text-slate-600 dark:text-navy-100">{t(`step_${s}_text`)}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <h2 className="caps mb-4 text-sm font-semibold text-accent dark:text-gold-300">{t("howTitle")}</h2>
+            <CourierScene steps={steps.map((s) => ({ title: t(`step_${s}`) }))} />
           </div>
         </div>
-      </section>
-
-      <section className="mt-8 flex flex-wrap items-center gap-x-24 gap-y-4 rounded-2xl border border-slate-200 bg-surface p-8 text-ink dark:border-transparent dark:bg-navy-900 dark:text-white">
-        <div>
-          <h2 className="caps text-xl font-extrabold">{t("ctaTitle")}</h2>
-        </div>
-        <Link href="/register" className="btn-gold">
-          {t("cta")}
-        </Link>
       </section>
     </div>
   );

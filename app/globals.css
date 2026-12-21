@@ -190,3 +190,63 @@ h2 {
     @apply font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent;
   }
 }
+
+/* Landing "how it works": four line icons on a 12s loop, 25% per step. Each icon lights while
+   a dot moves along the line to it; the gold line fills behind the dot. */
+.cs-scene { --cs-off: #a3acba; --cs-bg: #ffffff; --c1: #4f46e5; --c2: #c026d3; --c3: #0d9488; --c4: #a16207; }
+html.dark .cs-scene { --cs-off: #3e5a85; --cs-bg: #0f1b2d; --c1: #818cf8; --c2: #e879f9; --c3: #2dd4bf; --c4: #facc15; }
+.cs-track { stroke: var(--cs-off); }
+.cs-fill { stroke-dashoffset: 300; animation: cs-fill 12s ease-in-out infinite; }
+.cs-dot { fill: var(--c1); animation: cs-dot 12s ease-in-out infinite; }
+.cs-ring { fill: var(--cs-bg); stroke: currentColor; animation: cs-ring 12s ease-in-out infinite; animation-delay: calc(var(--i) * 3s - 12s); }
+.cs-bar-track { background: color-mix(in srgb, var(--c) 22%, transparent); }
+.cs-bar { background: var(--c); }
+.cs-icon {
+  color: color-mix(in srgb, var(--c) 55%, var(--cs-off));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cs-icon 12s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 3s - 12s);
+}
+@keyframes cs-icon {
+  0% { color: color-mix(in srgb, var(--c) 55%, var(--cs-off)); transform: scale(1); }
+  4%, 22% { color: var(--c); transform: scale(1.1); }
+  26%, 100% { color: color-mix(in srgb, var(--c) 55%, var(--cs-off)); transform: scale(1); }
+}
+@keyframes cs-ring {
+  0%, 26%, 100% { fill: var(--cs-bg); }
+  4%, 22% { fill: color-mix(in srgb, var(--c) 16%, var(--cs-bg)); }
+}
+@keyframes cs-dot {
+  0%, 20% { transform: translateX(0); opacity: 1; fill: var(--c1); }
+  25%, 45% { transform: translateX(100px); fill: var(--c2); }
+  50%, 70% { transform: translateX(200px); fill: var(--c3); }
+  75%, 95% { transform: translateX(300px); opacity: 1; fill: var(--c4); }
+  98% { transform: translateX(300px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes cs-fill {
+  0%, 20% { stroke-dashoffset: 300; opacity: 1; }
+  25%, 45% { stroke-dashoffset: 200; }
+  50%, 70% { stroke-dashoffset: 100; }
+  75%, 95% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes cs-cap {
+  0% { opacity: 0; transform: translateY(6px); }
+  3%, 23% { opacity: 1; transform: none; }
+  25%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes cs-bar { 0% { transform: scaleX(0); } 25% { transform: scaleX(1); } 25.01%, 100% { transform: scaleX(0); } }
+.cs-cap { opacity: 0; animation: cs-cap 12s ease-in-out infinite; animation-delay: calc(var(--i) * 3s - 12s); }
+/* the current step's bar fills over its 3s */
+.cs-bar { transform: scaleX(0); animation: cs-bar 12s linear infinite; animation-delay: calc(var(--i) * 3s - 12s); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-icon, .cs-ring, .cs-dot, .cs-fill, .cs-cap, .cs-bar { animation: none; }
+  .cs-icon { color: var(--c); }
+  .cs-dot { opacity: 0; }
+  .cs-fill { stroke-dashoffset: 0; }
+  .cs-caps { min-height: 0; }
+  .cs-cap { position: static; opacity: 1; margin-bottom: 1rem; }
+  .cs-bar { transform: scaleX(1); }
+}

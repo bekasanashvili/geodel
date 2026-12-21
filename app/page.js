@@ -19,10 +19,9 @@ export default async function Home() {
                 {t("trackHint")}
               </p>
             </div>
-            <div className="flex max-w-md flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-navy-700">
-              <h2 className="caps text-xl font-extrabold">{t("ctaTitle")}</h2>
-              <Link href="/register" className="btn-gold">
-                {t("cta")}
+            <div className="max-w-md border-t border-slate-200 pt-6 dark:border-navy-700">
+              <Link href="/register" className="btn-gold caps w-full py-3 text-lg font-extrabold">
+                {t("ctaTitle")}
               </Link>
             </div>
           </div>

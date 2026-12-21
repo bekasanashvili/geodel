@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { currentUser } from "@/lib/session";
-import { cookies } from "next/headers";
 import { logout, setLocale } from "@/app/actions/auth";
 import NavLinks from "./NavLinks";
 import MobileMenu from "./MobileMenu";
@@ -29,12 +28,8 @@ export default async function Header() {
     : { show: "hidden lg:flex", block: "hidden lg:block", menu: "lg:hidden" };
   const links = (NAV[user?.role] ?? []).map(([href, key]) => ({ href, label: t(key) }));
   const faqLinks = faq.map(([href, key]) => ({ href, label: t(key) }));
-  const theme = (await cookies()).get("theme")?.value ?? "system";
   const themeSwitch = (
-    <ThemeSwitch
-      initial={["light", "dark"].includes(theme) ? theme : "system"}
-      labels={{ theme: t("theme"), light: t("theme_light"), dark: t("theme_dark"), system: t("theme_system"), next: t.raw("themeNext") }}
-    />
+    <ThemeSwitch labels={{ theme: t("theme"), light: t("theme_light"), dark: t("theme_dark") }} />
   );
 
   const localeSwitch = (

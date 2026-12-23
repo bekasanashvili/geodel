@@ -1,7 +1,7 @@
 "use server";
 
 import { AuthError } from "next-auth";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
@@ -11,8 +11,19 @@ import { User } from "@/lib/models";
 import { normalizePhone, PLATFORMS, POSITIONS, validIdCode } from "@/lib/util";
 import { buildPickup } from "@/lib/parcels";
 import { activeZones } from "@/lib/data";
+import { rateLimit } from "@/lib/rateLimit";
+
+// 5 tries a minute per IP and route; the 6th blocks that IP on the route for 15 minutes.
+async function limited(route) {
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || "unknown";
+  const r = rateLimit(`${route}:${ip}`);
+  return r.ok ? null : Math.ceil(r.retryAfter / 60);
+}
 
 export async function login(_prev, formData) {
+  const wait = await limited("login");
+  if (wait) return { error: "rateLimited", wait };
   try {
     await signIn("credentials", {
       phone: formData.get("phone"),
@@ -26,6 +37,8 @@ export async function login(_prev, formData) {
 }
 
 export async function googleLogin() {
+  const wait = await limited("login");
+  if (wait) redirect(`/login?wait=${wait}`);
   await signIn("google", { redirectTo: "/go" });
 }
 
@@ -52,6 +65,8 @@ const googleSchema = registerSchema.extend({ role: z.literal("individual"), pass
 export async function register(_prev, formData) {
   const input = Object.fromEntries(formData);
   const values = { ...input, password: "" };
+  const wait = await limited("register");
+  if (wait) return { errors: ["rateLimited"], wait, values };
   const google = input.google === "1" ? (await auth())?.pending : null;
   if (input.google === "1" && !google) return { errors: ["googleExpired"], values };
   const r = (google ? googleSchema : registerSchema).safeParse(input);

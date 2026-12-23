@@ -161,7 +161,8 @@
     "googleFinishTitle": "Finish signing up",
     "googleFinishHint": "Google account: {email}. Fill in the remaining fields.",
     "googleDenied": "Google sign-in isn't available for this account. Log in with your phone and password.",
-    "googleExpired": "Your Google sign-in expired. Try again."
+    "googleExpired": "Your Google sign-in expired. Try again.",
+    "rateLimited": "Too many attempts. Try again in {wait} minutes."
   },
   "sender": {
     "pending": "Your account is waiting for approval. We'll contact you soon.",

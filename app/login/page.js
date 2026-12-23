@@ -7,6 +7,6 @@ import { googleEnabled } from "@/auth";
 export default async function LoginPage({ searchParams }) {
   const u = await currentUser();
   if (u) redirect(homeFor(u));
-  const { error } = await searchParams;
-  return <LoginForm googleButton={googleEnabled ? <GoogleButton /> : null} googleDenied={Boolean(error)} />;
+  const { error, wait } = await searchParams;
+  return <LoginForm googleButton={googleEnabled ? <GoogleButton /> : null} googleDenied={Boolean(error)} wait={Number(wait) || 0} />;
 }

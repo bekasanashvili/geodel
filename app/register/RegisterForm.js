@@ -86,6 +86,7 @@ export default function RegisterForm({ zones, partners, google, googleButton }) 
       </div>
       {e?.includes("phoneTaken") && <p className="err">{t("phoneTaken")}</p>}
       {e?.includes("googleExpired") && <p className="err">{t("googleExpired")}</p>}
+      {e?.includes("rateLimited") && <p className="err">{t("rateLimited", { wait: state.wait })}</p>}
       {role === "partner" && <p className="muted">{t("partnerApprovalNote")}</p>}
       <button className="btn w-full" disabled={pending}>
         {t("registerButton")}

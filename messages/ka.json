@@ -155,7 +155,13 @@
     "personalId": "პირადი ნომერი / ს/კ",
     "deliveryPartner": "მიწოდების კომპანია",
     "geodelCouriers": "Geodel-ის კურიერები",
-    "optional": "არასავალდებულო"
+    "optional": "არასავალდებულო",
+    "google": "Google-ით გაგრძელება",
+    "or": "ან",
+    "googleFinishTitle": "დაასრულეთ რეგისტრაცია",
+    "googleFinishHint": "Google ანგარიში: {email}. შეავსეთ დარჩენილი ველები.",
+    "googleDenied": "Google-ით შესვლა ამ ანგარიშზე შეუძლებელია. შედით ტელეფონით და პაროლით.",
+    "googleExpired": "Google-ით შესვლის სესია ამოიწურა. სცადეთ თავიდან."
   },
   "sender": {
     "pending": "თქვენი ანგარიში ელოდება დადასტურებას. მალე დაგიკავშირდებით.",

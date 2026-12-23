@@ -4,6 +4,8 @@ import { currentUser, homeFor } from "@/lib/session";
 import { activePartners, activeZones } from "@/lib/data";
 import { zoneName } from "@/lib/util";
 import RegisterForm from "./RegisterForm";
+import GoogleButton from "@/components/GoogleButton";
+import { googleEnabled } from "@/auth";
 
 export default async function RegisterPage() {
   const u = await currentUser();
@@ -11,5 +13,5 @@ export default async function RegisterPage() {
   const locale = await getLocale();
   const zones = (await activeZones()).map((z) => ({ id: String(z._id), name: zoneName(z, locale) }));
   const partners = (await activePartners()).map((p) => ({ id: String(p._id), name: p.companyName }));
-  return <RegisterForm zones={zones} partners={partners} />;
+  return <RegisterForm zones={zones} partners={partners} googleButton={googleEnabled ? <GoogleButton /> : null} />;
 }

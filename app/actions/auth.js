@@ -2,9 +2,10 @@
 
 import { AuthError } from "next-auth";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-import { signIn, signOut } from "@/auth";
+import { auth, signIn, signOut, unstable_update } from "@/auth";
 import { db } from "@/lib/db";
 import { User } from "@/lib/models";
 import { normalizePhone, PLATFORMS, POSITIONS, validIdCode } from "@/lib/util";
@@ -24,6 +25,10 @@ export async function login(_prev, formData) {
   }
 }
 
+export async function googleLogin() {
+  await signIn("google", { redirectTo: "/go" });
+}
+
 export async function logout() {
   await signOut({ redirectTo: "/" });
 }
@@ -41,10 +46,15 @@ const registerSchema = z.object({
   idCode: z.string().trim().max(20).optional().default(""),
 });
 
+// Finishing a Google sign-up: sender only, no password; Google id and email come from the session.
+const googleSchema = registerSchema.extend({ role: z.literal("individual"), password: z.string().optional() });
+
 export async function register(_prev, formData) {
   const input = Object.fromEntries(formData);
   const values = { ...input, password: "" };
-  const r = registerSchema.safeParse(input);
+  const google = input.google === "1" ? (await auth())?.pending : null;
+  if (input.google === "1" && !google) return { errors: ["googleExpired"], values };
+  const r = (google ? googleSchema : registerSchema).safeParse(input);
   const errors = r.success ? [] : r.error.issues.map((i) => i.path[0]);
   const phone = normalizePhone(input.phone);
   if (!phone) errors.push("phone");
@@ -70,6 +80,9 @@ export async function register(_prev, formData) {
   }
   if (errors.length) return { errors: [...new Set(errors)], values };
   if (await User.exists({ phone })) return { errors: ["phoneTaken"], values };
+  if (google && (await User.exists({ $or: [{ googleId: google.googleId }, { email: google.email }] }))) {
+    return { errors: ["googleExpired"], values };
+  }
 
   const d = r.data;
   await User.create({
@@ -78,7 +91,7 @@ export async function register(_prev, formData) {
     firstName: d.firstName,
     lastName: d.lastName,
     phone,
-    passwordHash: await bcrypt.hash(d.password, 10),
+    ...(google ? { googleId: google.googleId, email: google.email } : { passwordHash: await bcrypt.hash(d.password, 10) }),
     ...(partner
       ? { companyName: d.companyName, idCode: d.idCode.replace(/\s/g, ""),
           position: input.position,
@@ -93,5 +106,9 @@ export async function register(_prev, formData) {
           ...(input.deliveryPartner && { deliveryPartner: input.deliveryPartner }),
         }),
   });
+  if (google) {
+    await unstable_update({}); // jwt callback links the new account to this session
+    redirect("/go");
+  }
   await signIn("credentials", { phone, password: d.password, redirectTo: "/go" });
 }

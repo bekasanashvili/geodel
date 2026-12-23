@@ -9,20 +9,22 @@ import PlatformSelect from "@/components/PlatformSelect";
 import PartnerSelect from "@/components/PartnerSelect";
 import { POSITIONS } from "@/lib/util";
 
-export default function RegisterForm({ zones, partners }) {
+export default function RegisterForm({ zones, partners, google, googleButton }) {
   const t = useTranslations("auth");
   const tp = useTranslations("position");
   const [state, action, pending] = useActionState(register, undefined);
-  const v = state?.values ?? {};
+  const v = state?.values ?? (google ? { firstName: google.firstName, lastName: google.lastName } : {});
   const [role, setRole] = useState(v.role ?? "individual");
   const [position, setPosition] = useState(v.position ?? "");
   const e = state?.errors;
   return (
     <form action={action} className="card mx-auto max-w-xl space-y-4">
-      <h1 className="h1">{t("registerTitle")}</h1>
+      <h1 className="h1">{google ? t("googleFinishTitle") : t("registerTitle")}</h1>
+      {google && <p className="muted">{t("googleFinishHint", { email: google.email })}</p>}
+      {google && <input type="hidden" name="google" value="1" />}
       {/* Sent from state: React resets the form after an action, which would flip the radios back. */}
-      <input type="hidden" name="role" value={role} />
-      <div className="grid grid-cols-2 gap-2">
+      <input type="hidden" name="role" value={google ? "individual" : role} />
+      <div className={google ? "hidden" : "grid grid-cols-2 gap-2"}>
         {["individual", "partner"].map((r) => (
           <label key={r} className={`cursor-pointer rounded-lg border p-3 text-sm ${role === r ? "border-ink bg-navy-50 ring-1 ring-ink" : "border-slate-300"}`}>
             <input type="radio" name="roleChoice" value={r} checked={role === r} onChange={() => setRole(r)} className="mr-2" />
@@ -65,7 +67,7 @@ export default function RegisterForm({ zones, partners }) {
           </>
         )}
         <Field name="phone" label={t("phone")} errors={e} defaultValue={v.phone} type="tel" placeholder="5XX XXX XXX" required />
-        <Field name="password" label={t("password")} errors={e} type="password" minLength={8} autoComplete="new-password" required />
+        {!google && <Field name="password" label={t("password")} errors={e} type="password" minLength={8} autoComplete="new-password" required />}
         {role === "individual" && (
           <>
             <Field name="shopName" label={<>{t("shopName")} <span className="font-normal text-slate-500">({t("optional")})</span></>} errors={e} defaultValue={v.shopName} />
@@ -83,10 +85,12 @@ export default function RegisterForm({ zones, partners }) {
         )}
       </div>
       {e?.includes("phoneTaken") && <p className="err">{t("phoneTaken")}</p>}
+      {e?.includes("googleExpired") && <p className="err">{t("googleExpired")}</p>}
       {role === "partner" && <p className="muted">{t("partnerApprovalNote")}</p>}
       <button className="btn w-full" disabled={pending}>
         {t("registerButton")}
       </button>
+      {!google && role === "individual" && googleButton}
     </form>
   );
 }

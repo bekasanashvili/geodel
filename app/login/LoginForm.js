@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { login } from "@/app/actions/auth";
 
-export default function LoginForm() {
+export default function LoginForm({ googleButton, googleDenied }) {
   const t = useTranslations("auth");
   const [state, action, pending] = useActionState(login, undefined);
   return (
@@ -20,9 +20,16 @@ export default function LoginForm() {
         <input name="password" type="password" required className="input" autoComplete="current-password" />
       </label>
       {state?.error && <p className="err">{t(state.error)}</p>}
+      {googleDenied && !state?.error && <p className="err">{t("googleDenied")}</p>}
       <button className="btn w-full" disabled={pending}>
         {t("loginButton")}
       </button>
+      {googleButton && (
+        <>
+          <p className="text-center text-xs text-slate-500">{t("or")}</p>
+          {googleButton}
+        </>
+      )}
       <p className="muted">
         {t("noAccount")}{" "}
         <Link href="/register" className="link">
